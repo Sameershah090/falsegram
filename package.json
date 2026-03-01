@@ -1,0 +1,44 @@
+{
+  "name": "whatsapp-telegram-bridge",
+  "version": "2.0.0",
+  "description": "Bidirectional WhatsApp to Telegram message bridge with forum topics, call logging, scheduled messages, and more",
+  "main": "src/index.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "npx nodemon src/index.js",
+    "test": "node tests/test.js",
+    "clean": "node -e \"const fs=require('fs');['data','logs','media','wa_session'].forEach(d=>{try{fs.rmSync(d,{recursive:true,force:true});console.log('Removed: '+d)}catch(e){}})\"",
+    "setup": "node -e \"const fs=require('fs'),p=require('path'),c=require('crypto');['data','logs','media/incoming','media/outgoing','media/temp','wa_session'].forEach(d=>fs.mkdirSync(d,{recursive:true}));if(!fs.existsSync('.env')){let e=fs.readFileSync('.env.example','utf8');e=e.replace('change_this_to_a_random_32_char_string',c.randomBytes(24).toString('hex'));fs.writeFileSync('.env',e);console.log('Created .env — edit it with your Telegram credentials')}else{console.log('.env already exists')}\"",
+    "build": "npx pkg . --targets node18-linux-x64,node18-win-x64 --output dist/wa-tg-bridge"
+  },
+  "pkg": {
+    "scripts": "src/**/*.js",
+    "assets": [
+      ".env.example"
+    ],
+    "targets": [
+      "node18-linux-x64",
+      "node18-win-x64"
+    ],
+    "outputPath": "dist"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "node-telegram-bot-api": "^0.64.0",
+    "better-sqlite3": "^9.4.3",
+    "qrcode": "^1.5.3",
+    "winston": "^3.11.0",
+    "dotenv": "^16.3.1",
+    "mime-types": "^2.1.35",
+    "sharp": "^0.33.2",
+    "sanitize-filename": "^1.6.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
